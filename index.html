@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HANHPHUC.STORE</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-left">
+    <div class="logo" id="logoHome"><span>Hạnh Phúc . </span> STORE</div>
+
+    <nav class="nav" id="navDesktop">
+      <a class="nav-link active" data-section="home">Trang chủ</a>
+      <a class="nav-link" data-section="shop">Cửa hàng</a>
+      <a class="nav-link" data-section="orders">Đơn hàng</a>
+    </nav>
+  </div>
+
+  <div class="header-right">
+    <div class="icon-btn" id="loginBtn"><i class="ri-user-line"></i></div>
+
+    <div class="icon-btn cart-icon" id="cartIcon">
+      <i class="ri-shopping-cart-line" id="cartBtn"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+
+    <div class="icon-btn mobile-menu" id="mobileMenuToggle">
+      <i class="ri-menu-line"></i>
+    </div>
+  </div>
+</header>
+
+<!-- NAV MOBILE -->
+<nav class="nav-mobile hidden" id="navMobile">
+  <a data-section="home">Trang chủ</a>
+  <a data-section="shop">Cửa hàng</a>
+  <a data-section="orders">Đơn hàng</a>
+</nav>
+
+<main>
+
+  <!-- HOME -->
+  <section id="home" class="section active">
+    <div class="hero">
+      <div>
+        <p class="hero-badge">Luxury Edition · 2025</p>
+        <h1 class="hero-title">Kho sách tinh hoa dành cho người yêu tri thức.</h1>
+        <p class="hero-desc">
+          Tuyển chọn những cuốn sách hay nhất, được hàng ngàn độc giả yêu thích.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" data-section="shop">Khám phá ngay</button>
+          <button class="btn-outline" data-section="shop">Xem ưu đãi</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <p>Top tuần</p>
+          <h3>Sách bán chạy</h3>
+          <span>Cập nhật liên tục</span>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">🔥 Sách nổi bật</h2>
+    <div class="slider-wrapper">
+      <button class="slider-btn" id="hotPrev"><i class="ri-arrow-left-s-line"></i></button>
+      <div class="slider" id="hotSlider"></div>
+      <button class="slider-btn" id="hotNext"><i class="ri-arrow-right-s-line"></i></button>
+    </div>
+
+    <h2 class="section-title">💎 Ưu đãi đặc biệt</h2>
+    <div class="grid" id="dealList"></div>
+  </section>
+
+  <!-- SHOP -->
+  <section id="shop" class="section">
+    <h2 class="section-title">Cửa hàng</h2>
+
+    <div class="shop-layout">
+      <aside class="filters">
+        <input id="searchInput" placeholder="Tìm tên sách...">
+
+       <aside class="filters">
+  
+  <input id="searchInput" placeholder="Tìm tên sách...">
+
+  <!-- Lọc theo giá -->
+  <select id="priceFilter">
+    <option value="all">Lọc theo giá</option>
+    <option value="lt100">Dưới 100k</option>
+    <option value="100to200">100k - 200k</option>
+    <option value="gt200">Trên 200k</option>
+  </select>
+
+  <!-- NEW: Sắp xếp theo giá -->
+  <select id="sortPrice">
+    <option value="none">Sắp xếp giá</option>
+    <option value="asc">Giá tăng dần</option>
+    <option value="desc">Giá giảm dần</option>
+  </select>
+
+  <!-- NEW: Sắp xếp theo tên -->
+  <select id="sortName">
+    <option value="none">Sắp xếp theo tên</option>
+    <option value="az">A → Z</option>
+    <option value="za">Z → A</option>
+  </select>
+
+  <!-- NEW: Sắp xếp theo ngày -->
+  <select id="sortDate">
+    <option value="none">Sắp xếp theo ngày</option>
+    <option value="newest">Mới nhất</option>
+    <option value="oldest">Cũ nhất</option>
+  </select>
+
+  <!-- Lọc thể loại -->
+  <select id="categoryFilter">
+    <option value="all">Tất cả thể loại</option>
+    <option value="selfhelp">Kỹ năng</option>
+    <option value="business">Kinh doanh</option>
+    <option value="novel">Tiểu thuyết</option>
+    <option value="technology">Công nghệ</option>
+  </select>
+
+</aside>
+
+      </aside>
+
+      <div class="grid" id="productList"></div>
+    </div>
+  </section>
+
+  <!-- CART -->
+  <section id="cart" class="section">
+    <h2 class="section-title">Giỏ hàng</h2>
+    <div id="cartContent"></div>
+  </section>
+
+  <!-- CHECKOUT -->
+  <section id="checkout" class="section">
+    <h2 class="section-title">Thanh toán</h2>
+    <div class="checkout-box">
+      <div id="checkoutItems"></div>
+      <h3 class="checkout-total">Tổng: <span id="checkoutTotal">0đ</span></h3>
+
+      <form id="checkoutForm">
+        <input id="fullname" placeholder="Họ tên" required>
+        <input id="phone" placeholder="Số điện thoại" required>
+        <input id="email" placeholder="Email" required>
+        <input id="address" placeholder="Địa chỉ" required>
+
+        <p>Thanh toán:</p>
+        <label><input type="radio" name="pay" checked> Thanh toán khi nhận hàng</label>
+
+        <button class="btn-primary full">Hoàn tất đặt hàng</button>
+      </form>
+
+      <p id="checkoutMessage"></p>
+    </div>
+  </section>
+
+  <!-- ORDERS -->
+  <section id="orders" class="section">
+    <h2 class="section-title">Đơn hàng</h2>
+    <div id="ordersList"></div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p class="footer-title">HẠNH PHÚC © 2025 · Demo web bán sách</p>
+  <div class="footer-links">
+    <a href="https://trunghieu-24050039.github.io/nhomhanhphuc_cv/">Portfolio</a>
+    <span>·</span>
+    <span>TEAM</span>
+  </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modal hidden" id="authModal">
+  <div class="modal-content auth-box">
+    <button class="modal-close" id="closeAuth"><i class="ri-close-line"></i></button>
+
+    <!-- TAB SWITCH -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-auth="loginFormBox">Đăng nhập</button>
+      <button class="auth-tab" data-auth="registerFormBox">Đăng ký</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="loginFormBox" class="auth-panel active">
+      <form id="loginForm">
+        <input id="loginEmail" placeholder="Email">
+        <input id="loginPass" type="password" placeholder="Mật khẩu">
+        <button class="btn-primary full">Đăng nhập</button>
+        <p id="loginMsg"></p>
+      </form>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="registerFormBox" class="auth-panel">
+      <form id="registerForm">
+        <input id="regName" placeholder="Họ tên">
+        <input id="regEmail" placeholder="Email">
+        <input id="regPass" type="password" placeholder="Mật khẩu">
+        <button class="btn-outline full">Đăng ký</button>
+        <p id="regMsg"></p>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOOK DETAIL MODAL -->
+<div class="modal hidden" id="bookDetailModal">
+  <div class="modal-content">
+    <button class="modal-close" id="closeDetail"><i class="ri-close-line"></i></button>
+    <img id="detailImg" class="detail-img">
+    <h2 id="detailTitle"></h2>
+    <p id="detailAuthor"></p>
+    <p id="detailDesc"></p>
+    <h3 id="detailPrice"></h3>
+    <button id="detailBuy" class="btn-primary full">Thêm vào giỏ</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
